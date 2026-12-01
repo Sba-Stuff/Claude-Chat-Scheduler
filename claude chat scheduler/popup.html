@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,14 +5,24 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      width: 320px;
+      width: 340px;
       padding: 14px;
     }
+
+    h3 { margin: 0 0 4px; }
+    h4 { margin: 18px 0 4px; }
 
     label {
       display: block;
       margin-top: 12px;
       font-weight: bold;
+    }
+
+    label.inline {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      font-weight: normal;
     }
 
     input, textarea, button {
@@ -23,9 +32,37 @@
       padding: 9px;
     }
 
+    input[type="checkbox"] {
+      width: auto;
+      margin: 0 6px 0 0;
+      padding: 0;
+    }
+
     textarea { height: 100px; }
     button { cursor: pointer; }
-    #status { white-space: pre-wrap; }
+
+    #status { white-space: pre-wrap; min-height: 1.2em; }
+
+    #lastRun {
+      white-space: pre-wrap;
+      padding: 8px;
+      border-radius: 4px;
+      background: #f2f2f2;
+    }
+    #lastRun.run-sent { background: #e3f4e5; }
+    #lastRun.run-failed { background: #fbe4e4; }
+    #lastRun.run-running { background: #e3edf9; }
+    #lastRun.run-dry-run-ok { background: #fff3d6; }
+
+    pre#log {
+      white-space: pre-wrap;
+      font-size: 11px;
+      max-height: 180px;
+      overflow: auto;
+      background: #fafafa;
+      padding: 6px;
+      border: 1px solid #ddd;
+    }
   </style>
 </head>
 <body>
@@ -36,16 +73,29 @@
 
   <label for="url">Page URL</label>
   <input id="url" type="url"
-    value="https://claude.ai/" required>
+    value="https://claude.ai/new" required>
 
   <label for="message">Message</label>
   <textarea id="message"
     placeholder="Enter your message here" required></textarea>
 
+  <label class="inline" for="dryrun">
+    <input id="dryrun" type="checkbox">
+    Dry run (type the message but do not press Send)
+  </label>
+
   <button id="schedule">Schedule action</button>
+  <button id="test">Test now (opens Claude immediately)</button>
   <button id="cancel">Cancel schedule</button>
 
   <p id="status" role="status"></p>
+
+  <h4>Last run</h4>
+  <div id="lastRun">No run yet.</div>
+  <details>
+    <summary>Step log</summary>
+    <pre id="log"></pre>
+  </details>
 
   <script src="popup.js"></script>
 </body>
